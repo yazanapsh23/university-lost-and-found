@@ -1,0 +1,13 @@
+import { useEffect,useState } from 'react';
+import { apiRequest } from '../api';
+import { ErrorMessage,Loading,EmptyState } from '../components/Feedback';
+import ReportCard from '../components/ReportCard';
+export default function SmartMatches(){
+  const [reports,setReports]=useState([]),[selected,setSelected]=useState(''),[matches,setMatches]=useState([]),[loadingReports,setLoadingReports]=useState(true),[loadingMatches,setLoadingMatches]=useState(false),[error,setError]=useState('');
+  useEffect(()=>{apiRequest('/reports?limit=100').then(r=>setReports(r.data||[])).catch(e=>setError(e.message)).finally(()=>setLoadingReports(false));},[]);
+  async function findMatches(e){e.preventDefault();if(!selected)return;setLoadingMatches(true);setError('');try{const r=await apiRequest(`/reports/${selected}/matches`);setMatches(r.data||[]);}catch(e){setError(e.message);}finally{setLoadingMatches(false);}}
+  return <section className="page-section"><div className="page-heading"><span className="eyebrow">Suggested connections</span><h1>Smart matches</h1><p>Choose one open report to see potentially related reports of the opposite type.</p></div>
+    <form className="filter-panel match-filter" onSubmit={findMatches}><label className="full-width"><span>Select a report</span><select value={selected} onChange={e=>setSelected(e.target.value)}><option value="">Choose a lost or found report</option>{reports.filter(r=>r.status==='OPEN').map(r=><option key={r.reportId} value={r.reportId}>{r.reportType} · {r.itemName} · {r.location}</option>)}</select></label><button className="button button-primary" disabled={!selected||loadingMatches}>Find matches</button></form>
+    <ErrorMessage>{error}</ErrorMessage>{loadingReports?<Loading/>:loadingMatches?<Loading text="Comparing reports..."/>:selected?(matches.length?<><div className="section-heading compact-heading"><h2>Potential matches</h2><span className="muted">Suggestions only — not proof of ownership.</span></div><div className="report-grid">{matches.map(r=><div key={r.reportId} className="match-card-wrap"><div className="match-score">{r.similarityScore}% similar</div><ReportCard report={r}/><p className="match-reasons">{(r.matchReasons||[]).join(' · ')}</p></div>)}</div></>:<EmptyState title="No possible matches found" text="The system did not find an open report with a positive similarity score."/>) : <EmptyState title="Choose a report to begin" text="Matching compares open reports of opposite types."/>}
+    <p className="form-note">Smart Matching is an optional rule-based enhancement. It suggests possible matches and does not verify item ownership.</p></section>;
+}
