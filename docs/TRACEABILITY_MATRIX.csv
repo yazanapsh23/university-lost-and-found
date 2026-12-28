@@ -1,0 +1,12 @@
+Requirement ID,Requirement Summary,Design Artifact,Implementation Evidence,Status
+FR-01,Submit lost item report,Report entity and create report sequence,POST /api/reports,To be verified
+FR-02,Submit found item report,Report entity and create report sequence,POST /api/reports,To be verified
+FR-03,Browse reports,Reports module and browse UI,GET /api/reports,To be verified
+FR-04,Search and filter,Search module and browse UI,GET /api/reports query parameters,To be verified
+FR-05,View report details,Report entity and details UI,GET /api/reports/:id,To be verified
+FR-06,Contact reporter,Contact information design,GET /api/reports/:id/contact,To be verified
+FR-07,Manage reports,Admin component and authorization design,PATCH/DELETE /api/reports/:id,To be verified
+FR-08,Update report status,Report status design,PATCH /api/reports/:id/status,To be verified
+NFR-03,Security,Authentication and role-based authorization,JWT middleware and protected endpoints,To be verified
+NFR-05,Compatibility,Responsive UI design,React responsive styles,To be verified
+PE-01,Smart Matching enhancement,Matching service design,GET /api/reports/:id/matches,Optional enhancement
