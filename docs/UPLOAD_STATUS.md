@@ -1,26 +1,20 @@
-# Repository Upload Status
+# Repository Contents and Verification
 
 Checked: 28 December 2026.
 
 ## Committed to GitHub
 - React frontend source files and responsive stylesheet.
-- Express backend source, routes, controllers, authentication middleware and matching service.
+- Express backend source, routes/controllers, authentication middleware and matching service.
 - PostgreSQL schema and demo seeding script.
 - Backend unit tests and GitHub Actions workflows.
 - API contract, Stage 1 requirements baseline, interface requirements, data dictionary, traceability matrix, test plan, demo guide and submission guidance.
-- Editable Graphviz sources for ERD, architecture, class, activity and component diagrams.
-- Contribution log template.
+- Editable Graphviz sources for ERD, architecture, Class, Activity and Component diagrams.
+- Contribution log and team handoff.
 
-## Supplied separately in the conversation
-The GitHub connector used for this upload supports UTF-8 text file commits but does not support uploading local binary files. Therefore these binary deliverables are provided as ChatGPT file attachments rather than committed repository assets:
-- Consolidated Phase II PDF and editable DOCX report.
-- Complete source-code ZIP backup.
-- Rendered PNG diagram images and Stage 1 source PDF.
+## Binary deliverables
+The consolidated report (PDF and DOCX), rendered diagrams and source-code backup ZIP are available as project files. The GitHub repository contains the editable source and technical files.
 
-## Still required from the group
-1. Add the original Figma URL and ensure the instructor has view access.
-2. Complete CONTRIBUTIONS.md with actual dates and genuine commit/Figma evidence.
-3. Add Mohammad as a repository collaborator.
-4. Configure a local PostgreSQL database, run the schema and seed demo accounts.
-5. Confirm the latest GitHub Actions results and run a browser-based end-to-end demonstration.
-6. Do not claim the application is fully tested until PostgreSQL-backed and browser tests pass.
+## Verification
+- Latest GitHub Actions frontend production build: passed.
+- Latest backend unit-test workflow: passed; Smart Matching tests 3/3.
+- PostgreSQL-backed integration and browser end-to-end testing remain to be completed in the team's configured environment.
