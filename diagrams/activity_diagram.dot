@@ -1,0 +1,20 @@
+digraph ActivityDiagram {
+  graph [rankdir=TB, bgcolor="white", pad="0.3", nodesep="0.35", ranksep="0.42", fontname="Arial", label="Activity Diagram — Search and Find a Potential Match", labelloc="t", fontsize=18];
+  node [fontname="Arial", fontsize=10, style="filled", color="#52657A", penwidth=1.1];
+  edge [fontname="Arial", fontsize=9, color="#465568", penwidth=1.2, arrowsize=0.75];
+  start [shape=circle, label="", width=0.22, height=0.22, fillcolor="#17365D", color="#17365D"];
+  open [shape=box, style="rounded,filled", fillcolor="#EAF0F7", label="Student opens Browse Items"];
+  enter [shape=box, style="rounded,filled", fillcolor="#EAF0F7", label="Enter keyword and select filters\n(category / Lost or Found)"];
+  validate [shape=box, style="rounded,filled", fillcolor="#EAF0F7", label="System validates search criteria"];
+  query [shape=box, style="rounded,filled", fillcolor="#EAF0F7", label="Search Module retrieves open reports\nfrom PostgreSQL"];
+  opposite [shape=box, style="rounded,filled", fillcolor="#EAF0F7", label="For a selected report, Matching Module\ncompares open reports of opposite type"];
+  decision [shape=diamond, style="filled", fillcolor="#FFF3D8", label="Potential matches\nfound?", width=1.55, height=0.8];
+  yes [shape=box, style="rounded,filled", fillcolor="#E8F5EE", label="Display matching reports\nwith score and reasons"];
+  no [shape=box, style="rounded,filled", fillcolor="#FCEDEA", label="Display 'No potential matches found'\n(or ordinary search results)"];
+  end [shape=doublecircle, label="", width=0.24, height=0.24, fillcolor="#17365D", color="#17365D"];
+  start -> open -> enter -> validate -> query -> opposite -> decision;
+  decision -> yes [label="Yes"];
+  decision -> no [label="No"];
+  yes -> end;
+  no -> end;
+}
