@@ -1,0 +1,28 @@
+digraph ComponentDiagram {
+  graph [rankdir=LR, bgcolor="white", pad="0.3", nodesep="0.45", ranksep="0.8", fontname="Arial", label="Component Diagram — University Lost and Found Management System", labelloc="t", fontsize=18, compound=true];
+  node [shape=component, style="filled", fontname="Arial", fontsize=10, color="#52657A", penwidth=1.1, margin="0.15,0.10"];
+  edge [fontname="Arial", fontsize=9, color="#465568", penwidth=1.2, arrowsize=0.75];
+  subgraph cluster_frontend {
+    label="Presentation Layer — React + Vite"; color="#9BB2C9"; style="rounded"; fontname="Arial"; fontsize=12;
+    pages [label="React Pages\nHome • Browse • Report\nDetails • My Reports • Matches", fillcolor="#EAF0F7"];
+    api [label="API Client\nHTTP / JSON", fillcolor="#DCE8F3"];
+    pages -> api [label="calls"];
+  }
+  subgraph cluster_backend {
+    label="Application Layer — Node.js + Express"; color="#8CB5A7"; style="rounded"; fontname="Arial"; fontsize=12;
+    routes [label="REST API Routes", fillcolor="#E8F5EE"];
+    auth [label="Authentication &\nAuthorization", fillcolor="#D8EEE4"];
+    reports [label="Reports Service", fillcolor="#E8F5EE"];
+    search [label="Search Service", fillcolor="#E8F5EE"];
+    matching [label="Optional Matching Service", fillcolor="#D8EEE4"];
+    routes -> auth [label="protected requests"];
+    routes -> reports;
+    routes -> search;
+    routes -> matching;
+  }
+  db [shape=cylinder, label="PostgreSQL\nUsers • Categories • Reports", fillcolor="#EEEAF6", color="#78689A"];
+  api -> routes [dir=both, label="REST / JSON"];
+  reports -> db [dir=both, label="SQL"];
+  search -> db [dir=both, label="SQL"];
+  matching -> db [dir=both, label="candidate reports"];
+}
