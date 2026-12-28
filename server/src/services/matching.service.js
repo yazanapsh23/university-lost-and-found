@@ -1,5 +1,5 @@
 function normalize(value) {
-  return String(value || '').toLowerCase().replace(/[^\\p{L}\\p{N}\\s]/gu, ' ').replace(/\\s+/g, ' ').trim();
+  return String(value || '').toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
 }
 function tokenSimilarity(textA, textB) {
   const a = new Set(normalize(textA).split(' ').filter(Boolean));
