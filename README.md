@@ -13,8 +13,13 @@ A university web application prototype for lost/found reports, browsing and filt
 - REST API using HTTP/HTTPS and JSON
 
 ## Team
-- Yazan Talal Karahwaly — system design, database and backend
-- Mohammad Bilal Nazif — UI mockups, interface requirements, frontend and assigned UML work
+- Yazan Talal Karahwaly — system design, database and backend (GitHub: [@yazanapsh23](https://github.com/yazanapsh23))
+- Mohammad Bilal Nazif — UI mockups, interface requirements, frontend and assigned UML work (GitHub: [@mohammadnatheef](https://github.com/mohammadnatheef))
+
+## Figma design
+[University Lost and Found Management System — Figma](https://www.figma.com/design/k7wp7WStXdtVTzjlhLgSoN/University-Lost-and-Found-Management-System?node-id=0-1)
+
+The design link was supplied by the project team. Confirm instructor view access before submission.
 
 ## Repository structure
 - `client/` — React pages, components, API client and responsive styles.
