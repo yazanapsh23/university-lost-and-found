@@ -1,0 +1,14 @@
+digraph ClassDiagram {
+  graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.55", ranksep="0.8", fontname="Arial", label="Class Diagram — Core Domain and Matching Service", labelloc="t", fontsize=19];
+  node [shape=record, style="rounded", fontname="Arial", fontsize=10, color="#52657A", penwidth=1.2];
+  edge [fontname="Arial", fontsize=9, color="#465568", penwidth=1.2, arrowsize=0.7];
+  User [label="{User|userId: UUID\lfullName: String\lemail: String\lrole: Role\l|createReport()\l}"];
+  Category [label="{Category|categoryId: Long\lcategoryName: String\l|}"];
+  Report [label="{Report|reportId: UUID\lreportType: ReportType\litemName: String\ldescription: String\llocation: String\litemDate: Date\limageUrl: String?\lstatus: ReportStatus\l|markResolved()\l}"];
+  MatchingService [label="{MatchingService|categoryWeight: 30\llocationWeight: 25\ldescriptionWeight: 25\ldateWeight: 20\l|findMatches(report)\lcalculateScore(a, b)\l}", color="#235C50"];
+  MatchCandidate [label="{MatchCandidate|report: Report\lscore: Number\lreasons: String[]\l|}", color="#235C50"];
+  User -> Report [label="1 creates 0..*", arrowhead=none];
+  Category -> Report [label="1 classifies 0..*", arrowhead=none];
+  MatchingService -> Report [style=dashed, label="compares", arrowhead=vee];
+  MatchingService -> MatchCandidate [style=dashed, label="returns", arrowhead=vee];
+}
