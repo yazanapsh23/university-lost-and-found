@@ -1,0 +1,39 @@
+digraph ERD {
+  graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.55", ranksep="0.8", fontname="Arial", label="University Lost and Found Management System — ERD", labelloc="t", fontsize=20];
+  node [shape=plain, fontname="Arial"];
+  edge [fontname="Arial", fontsize=10, color="#465568", penwidth=1.4];
+  Users [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7">
+      <TR><TD BGCOLOR="#17365D"><FONT COLOR="white"><B>USERS</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK</B> user_id : UUID</TD></TR>
+      <TR><TD ALIGN="LEFT">full_name : VARCHAR(100)</TD></TR>
+      <TR><TD ALIGN="LEFT">email : VARCHAR(150), UNIQUE</TD></TR>
+      <TR><TD ALIGN="LEFT">password_hash : VARCHAR(255)</TD></TR>
+      <TR><TD ALIGN="LEFT">role : STUDENT / ADMIN</TD></TR>
+      <TR><TD ALIGN="LEFT">created_at : TIMESTAMPTZ</TD></TR>
+    </TABLE>>];
+  Categories [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7">
+      <TR><TD BGCOLOR="#235C50"><FONT COLOR="white"><B>CATEGORIES</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK</B> category_id : BIGSERIAL</TD></TR>
+      <TR><TD ALIGN="LEFT">category_name : VARCHAR(80), UNIQUE</TD></TR>
+    </TABLE>>];
+  Reports [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7">
+      <TR><TD BGCOLOR="#514078"><FONT COLOR="white"><B>REPORTS</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK</B> report_id : UUID</TD></TR>
+      <TR><TD ALIGN="LEFT"><B>FK</B> reporter_id : UUID</TD></TR>
+      <TR><TD ALIGN="LEFT"><B>FK</B> category_id : BIGINT</TD></TR>
+      <TR><TD ALIGN="LEFT">report_type : LOST / FOUND</TD></TR>
+      <TR><TD ALIGN="LEFT">item_name : VARCHAR(120)</TD></TR>
+      <TR><TD ALIGN="LEFT">description : TEXT</TD></TR>
+      <TR><TD ALIGN="LEFT">location : VARCHAR(150)</TD></TR>
+      <TR><TD ALIGN="LEFT">item_date : DATE</TD></TR>
+      <TR><TD ALIGN="LEFT">image_url : TEXT (optional)</TD></TR>
+      <TR><TD ALIGN="LEFT">contact_method / contact_value</TD></TR>
+      <TR><TD ALIGN="LEFT">status : OPEN / RESOLVED</TD></TR>
+      <TR><TD ALIGN="LEFT">created_at / updated_at</TD></TR>
+    </TABLE>>];
+  Users -> Reports [label="1 creates 0..*", arrowhead=none, taillabel="1", headlabel="0..*", labeldistance=2];
+  Categories -> Reports [label="1 classifies 0..*", arrowhead=none, taillabel="1", headlabel="0..*", labeldistance=2];
+}
