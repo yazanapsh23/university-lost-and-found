@@ -1,0 +1,14 @@
+const router = require('express').Router();
+const controller = require('../controllers/reports.controller');
+const { requireAuth, requireRole } = require('../middleware/auth');
+router.get('/categories', controller.listCategories);
+router.get('/my', requireAuth, controller.listMyReports);
+router.get('/', controller.listReports);
+router.post('/', requireAuth, controller.createReport);
+router.get('/:id', controller.getReport);
+router.get('/:id/contact', requireAuth, controller.getContact);
+router.get('/:id/matches', controller.getMatches);
+router.patch('/:id/status', requireAuth, controller.updateStatus);
+router.patch('/:id', requireAuth, requireRole('ADMIN'), controller.adminUpdateReport);
+router.delete('/:id', requireAuth, requireRole('ADMIN'), controller.deleteReport);
+module.exports = router;
