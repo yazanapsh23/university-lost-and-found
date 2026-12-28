@@ -1,0 +1,12 @@
+digraph Architecture {
+  graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.45", ranksep="0.45", fontname="Arial", label="Three-Layer Client–Server Architecture", labelloc="t", fontsize=20];
+  node [shape=box, style="rounded,filled", fontname="Arial", fontsize=12, margin="0.18,0.12", color="#FFFFFF", penwidth=1.3];
+  edge [fontname="Arial", fontsize=10, color="#465568", penwidth=1.4, arrowsize=0.8];
+  student [label="Student / Administrator", fillcolor="#EAF0F7", fontcolor="#17365D", color="#B9C9DA"];
+  frontend [label="Presentation Layer\nReact + Vite\nPages • Forms • Search • Results", fillcolor="#17365D", fontcolor="white"];
+  backend [label="Application Layer\nNode.js + Express\nReports • Search • Access Control\nOptional Smart Matching", fillcolor="#235C50", fontcolor="white"];
+  database [label="Data Layer\nPostgreSQL\nUsers • Categories • Reports", fillcolor="#514078", fontcolor="white"];
+  student -> frontend [label="Uses web browser"];
+  frontend -> backend [dir=both, arrowtail=normal, label="HTTPS • REST • JSON"];
+  backend -> database [dir=both, arrowtail=normal, label="Parameterized SQL / results"];
+}
